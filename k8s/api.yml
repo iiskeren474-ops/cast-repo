@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: karya-api
+  namespace: karya-app
+  labels:
+    app: karya-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: karya-api
+  template:
+    metadata:
+      labels:
+        app: karya-api
+    spec:
+      containers:
+        - name: karya-api
+          image: 992382563238.dkr.ecr.us-east-1.amazonaws.com/karya-api:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: karya-app-secret
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: karya-api
+  namespace: karya-app
+spec:
+  type: ClusterIP
+  selector:
+    app: karya-api
+  ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP

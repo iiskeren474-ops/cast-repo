@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: karya-finance
+  namespace: karya-app
+  labels:
+    app: karya-finance
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: karya-finance
+  template:
+    metadata:
+      labels:
+        app: karya-finance
+    spec:
+      containers:
+        - name: karya-finance
+          image: 992382563238.dkr.ecr.us-east-1.amazonaws.com/karya-finance:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: karya-app-secret
+          livenessProbe:
+            httpGet:
+              path: /finance/health
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /finance/health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: karya-finance
+  namespace: karya-app
+spec:
+  type: ClusterIP
+  selector:
+    app: karya-finance
+  ports:
+    - port: 5000
+      targetPort: 5000
+      protocol: TCP
