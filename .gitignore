@@ -1,5 +1,10 @@
-# Object file
-*.o
-
-# Ada Library Information
-*.ali
+__pycache__/
+*.pyc
+.env
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+*.pem
+.DS_Store
