@@ -7,9 +7,9 @@ output "alb_dns_name" {
 }
 
 
-# output "eks_cluster_name" {
-#   value = module.eks.cluster_name
-#}
+ output "eks_cluster_name" {
+  value = module.eks.cluster_name
+}
 
 output "rds_endpoint" {
   value = module.database.rds_endpoint

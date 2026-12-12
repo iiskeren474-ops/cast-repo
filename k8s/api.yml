@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: karya-api
-          image: 992382563238.dkr.ecr.us-east-1.amazonaws.com/karya-api:latest
+          image: 104414387033.dkr.ecr.us-east-1.amazonaws.com/karya-api:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8080

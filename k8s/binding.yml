@@ -1,0 +1,11 @@
+apiVersion: elbv2.k8s.aws/v1beta1
+kind: TargetGroupBinding
+metadata:
+  name: karya-frontend-tgb
+  namespace: karya-app
+spec:
+  serviceRef:
+    name: karya-frontend
+    port: 3000
+  targetGroupARN: <ARN tg-frontend>
+  targetType: ip

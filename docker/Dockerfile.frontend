@@ -5,6 +5,7 @@ COPY app/frontend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app/frontend/app.py .
+COPY app/frontend/templates ./templates
 
 EXPOSE 3000
 

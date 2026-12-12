@@ -33,7 +33,7 @@ def get_db():
         dbname=cfg["db_name"],
         user=cfg["db_user"],
         password=cfg["db_password"],
-        sslmode="disable",
+        sslmode="require",
         connect_timeout=5,
     )
 
@@ -155,6 +155,7 @@ def update_claim_status(claim_id):
     with conn.cursor() as cur:
         cur.execute("UPDATE claims SET status = %s WHERE id = %s", (new_status, claim_id))
         updated = cur.rowcount
+    conn.commit()
     conn.close()
     if not updated:
         return jsonify({"error": "claim not found"}), 404

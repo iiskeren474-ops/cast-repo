@@ -10,7 +10,7 @@ terraform {
 
   # Configure your manually created S3 state bucket before running terraform init:
    backend "s3" {
-     bucket  = "karya-tfstate-rafif-67001150"
+     bucket  = "karya-tfstate-rafif-14387033"
     key     = "karya/terraform.tfstate"
     region  = "us-east-1"
      encrypt = true

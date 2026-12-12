@@ -52,7 +52,7 @@ def resolve_session(session_id: str):
         return _mem_sessions.get(session_id)
     ddb = boto3.resource("dynamodb", region_name=AWS_REGION)
     table_name = load_app_secrets().get("dynamodb_table") or DYNAMODB_TABLE
-    resp = ddb.Table(table_name).get_item(Key={"session_id": session_id})
+    resp = ddb.Table(table_name).get_item(Key={"sessionId": session_id})
     return resp.get("Item")
 
 

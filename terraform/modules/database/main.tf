@@ -14,15 +14,15 @@ resource "aws_db_instance" "postgres" {
   instance_class          = "db.t3.micro"
   allocated_storage       = 20
   storage_type            = "gp2"
-  storage_encrypted       = false
+  storage_encrypted       = true
   db_name                 = var.db_name
   username                = var.db_username
   password                = var.db_password
   db_subnet_group_name    = aws_db_subnet_group.main.name
   vpc_security_group_ids  = [var.security_group_id]
-  publicly_accessible     = true
+  publicly_accessible     = false
   skip_final_snapshot     = true
-  backup_retention_period = 0
+  backup_retention_period = 1
 
   tags = {
     Name = "${var.resource_prefix}-rds-postgres"
@@ -39,6 +39,11 @@ resource "aws_dynamodb_table" "sessions" {
     type = "S"
   }
 
+  ttl { 
+    attribute_name = "expiresAt" 
+    enabled = true 
+    }
+
   tags = {
     Name = "${var.resource_prefix}-sessions"
   }
@@ -48,7 +53,7 @@ resource "aws_dynamodb_table" "sessions" {
 # which blocks resource "aws_s3_bucket" refresh/read. Create the empty bucket
 # once via AWS CLI beforehand, then manage versioning, encryption, and PAB here.
 data "aws_s3_bucket" "assets" {
-  bucket = "${var.resource_prefix}-assets-${var.student_name}-2029"
+  bucket = "${var.resource_prefix}-assets-${var.student_name}-2030"
 }
 
 resource "aws_s3_bucket_versioning" "assets" {

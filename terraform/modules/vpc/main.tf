@@ -32,7 +32,7 @@ resource "aws_subnet" "public" {
 resource "aws_subnet" "private" {
   count             = length(var.private_subnet_cidrs)
   vpc_id            = aws_vpc.main.id
-  cidr_block        = var.public_subnet_cidrs[count.index]
+  cidr_block        = var.private_subnet_cidrs[count.index]
   availability_zone = var.availability_zones[count.index]
 
   tags = {
@@ -41,7 +41,7 @@ resource "aws_subnet" "private" {
   }
 }
 
-resource "aws_subnet" "isolated" {
+resource "aws_subnet" "isolated" {  
   count             = length(var.isolated_subnet_cidrs)
   vpc_id            = aws_vpc.main.id
   cidr_block        = var.isolated_subnet_cidrs[count.index]
@@ -90,18 +90,18 @@ resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
 }
 
-resource "aws_route_table" "private" {
-  vpc_id = aws_vpc.main.id
+  resource "aws_route_table" "private" {
+    vpc_id = aws_vpc.main.id
 
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.main.id
-  }
+    route {
+      cidr_block = "0.0.0.0/0"
+      gateway_id = aws_nat_gateway.main.id
+    }
 
-  tags = {
-    Name = "${var.resource_prefix}-private-rt"
+    tags = {
+      Name = "${var.resource_prefix}-private-rt"
+    }
   }
-}
 
 resource "aws_route_table_association" "private" {
   count          = length(aws_subnet.private)
@@ -111,7 +111,6 @@ resource "aws_route_table_association" "private" {
 
 resource "aws_route_table" "isolated" {
   vpc_id = aws_vpc.main.id
-
 
   tags = {
     Name = "${var.resource_prefix}-isolated-rt"

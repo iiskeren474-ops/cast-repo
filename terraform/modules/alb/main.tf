@@ -1,6 +1,6 @@
 resource "aws_lb" "main" {
   name               = "${var.resource_prefix}-alb"
-  internal           = true
+  internal           = false
   load_balancer_type = "application"
   security_groups    = [var.security_group_id]
   subnets            = var.public_subnet_ids
@@ -18,7 +18,7 @@ resource "aws_lb_target_group" "frontend" {
   target_type = "ip"
 
   health_check {
-    path                = "/frontend/health"
+    path                = "/health"
     port                = "3000"
     protocol            = "HTTP"
     healthy_threshold   = 2

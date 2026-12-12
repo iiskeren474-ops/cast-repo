@@ -17,15 +17,15 @@ spec:
     spec:
       containers:
         - name: karya-frontend
-          image: 992382563238.dkr.ecr.us-east-1.amazonaws.com/karya-frontend:latest
+          image: 104414387033.dkr.ecr.us-east-1.amazonaws.com/karya-frontend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
           env:
             - name: API_BASE_URL
-              value: "http://karya-alb-361941855.us-east-1.elb.amazonaws.com"
+              value: "http://karya-alb-215088087.us-east-1.elb.amazonaws.com"
             - name: FINANCE_BASE_URL
-              value: "http://karya-alb-361941855.us-east-1.elb.amazonaws.com"
+              value: "http://karya-alb-215088087.us-east-1.elb.amazonaws.com"
           livenessProbe:
             httpGet:
               path: /health
@@ -51,4 +51,4 @@ spec:
   ports:
     - port: 3000
       targetPort: 3000
-      protocol: TCP
+      protocol: TCP 
